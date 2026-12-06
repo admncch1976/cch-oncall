@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Call QR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>window.CCH_API_URL = window.CCH_API_URL || '';</script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(135deg,#0b8f8a,#1b5fc4);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:20px}
+h1{margin:0;font-size:clamp(22px,4vw,38px);font-weight:800}.sub{font-size:clamp(14px,2.4vw,20px);opacity:.95;max-width:560px;line-height:1.4}
+.qrbox{background:#fff;padding:18px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.3);min-width:260px;min-height:260px;display:grid;place-items:center}
+#qr img,#qr canvas{display:block;max-width:min(70vw,360px);height:auto}
+.timer{font-weight:800;font-size:clamp(14px,2.2vw,18px);background:rgba(255,255,255,.2);padding:8px 16px;border-radius:999px}
+#err{background:#ffe0e0;color:#a12323;padding:10px 14px;border-radius:12px;font-weight:700;display:none;max-width:480px}.small{font-size:13px;opacity:.8;max-width:520px}
+</style>
+</head>
+<body>
+<h1 id="label"></h1>
+<div class="sub">Scan with your phone camera to start or finish your on-call.</div>
+<div class="qrbox"><div id="qr"></div></div>
+<div class="timer" id="timer">Loading…</div>
+<div id="err"></div>
+<div class="small">This code changes every few minutes. A photo of it will not work later.</div>
+<script>
+const $ = id => document.getElementById(id);
+const API_URL = window.CCH_API_URL || '';
+const IN_GAS = !!(window.google && google.script && google.script.run) && !API_URL;
+function call(fn, ...args){
+  return new Promise((res, rej) => {
+    if (IN_GAS) return google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(new Error(e.message || String(e))))[fn](...args);
+    fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:fn, args:args}) })
+      .then(r => r.json()).then(j => j.error ? rej(new Error(j.error)) : res(j.result)).catch(() => rej(new Error('No connection')));
+  });
+}
+function getParams(){ return new Promise(res => { if (IN_GAS && google.script.url) google.script.url.getLocation(l => res((l && l.parameter) || {})); else res(Object.fromEntries(new URLSearchParams(location.search))); }); }
+let KEY = '', current = '', left = 0;
+function draw(url){
+  if (url === current) return; current = url; const box = $('qr'); box.innerHTML = '';
+  if (window.QRCode) new QRCode(box, { text: url, width: 320, height: 320, correctLevel: QRCode.CorrectLevel.M });
+  else { const img = new Image(); img.width = 320; img.height = 320; img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(url); box.appendChild(img); }
+}
+function refresh(){
+  call('getKioskQr', KEY).then(r => {
+    $('err').style.display = 'none'; left = r.secondsLeft;
+    // home-screen app: point the QR at this site's index.html; Apps Script version: use the server link
+    const url = IN_GAS ? r.url : new URL('index.html?t=' + r.token, location.href).href;
+    draw(url);
+  }).catch(e => { $('err').textContent = 'Cannot refresh: ' + e.message; $('err').style.display = 'block'; });
+}
+getParams().then(p => { KEY = p.key || ''; $('label').textContent = p.label || 'On-Call Check-in'; refresh(); });
+setInterval(() => { left = Math.max(0, left - 1); $('timer').textContent = 'New code in ' + Math.floor(left/60) + ':' + String(left%60).padStart(2,'0'); if (left <= 0) refresh(); }, 1000);
+setInterval(refresh, 30000);
+try { if (navigator.wakeLock) navigator.wakeLock.request('screen'); } catch (e) {}
+</script>
+</body>
+</html>

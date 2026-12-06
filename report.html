@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCH On-Call Reports</title>
+<script>window.CCH_API_URL = window.CCH_API_URL || '';</script>
+<script src="config.js"></script>
+<style>
+:root{--bg:#eaf3f6;--card:#fff;--ink:#12304a;--mute:#5f7a8f;--line:#d3e1ea;--field:#f6fafc;--a:#0b8f8a;--shadow:0 6px 18px rgba(18,48,74,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1822;--card:#15273a;--ink:#e8f1f7;--mute:#9db4c6;--line:#27425a;--field:#0f1e2d;--shadow:0 6px 18px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:40px}
+.top{background:linear-gradient(135deg,#0b8f8a,#1b5fc4);color:#fff;padding:22px 18px 60px}.top h1{margin:0;font-size:20px;font-weight:800}.top p{margin:4px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:1100px;margin:-38px auto 0;padding:0 14px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}.card h2{margin:0 0 12px;font-size:16px;font-weight:800}
+label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:5px}
+input,select{width:100%;padding:12px;font-size:15px;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:12px;font-family:inherit;outline:none}
+button{font-family:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0b8f8a,#1b5fc4)}
+button.alt{background:var(--field);color:var(--ink);border:2px solid var(--line)}button.warn{background:linear-gradient(135deg,#f39c12,#e67e22)}button.sm{padding:6px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.msg{font-size:13px;font-weight:600;color:var(--mute);margin-top:10px}.msg.bad{color:#d23c3c}.hide{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.stat{border-radius:16px;padding:14px;color:#fff}.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:12px;font-weight:700}
+.tw{overflow:auto;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--field);text-align:left;padding:10px;white-space:nowrap}td{padding:9px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.c-Verified{background:#d9f3e4;color:#12683a}.c-Pending{background:#fff0c9;color:#8a5a00}.c-Rejected{background:#fde0e0;color:#a12323}
+.auth{max-width:420px}
+#stmt{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:50;padding:16px;display:none}
+.sheet{background:#fff;color:#12304a;max-width:900px;margin:0 auto;padding:22px;border-radius:12px}
+.sheet h3{margin:0;background:#0b8f8a;color:#fff;padding:12px 14px;font-size:18px}.sheet h4{margin:0 0 12px;background:#1b5fc4;color:#fff;padding:8px 14px;font-size:14px}
+.sheet table{margin-top:10px}.sheet th{background:#1f4e78;color:#fff}.sheet td{white-space:normal}.sig{display:flex;gap:40px;margin-top:40px;font-size:13px}.sig div{flex:1;border-top:1px solid #12304a;padding-top:6px}
+@media print{body *{visibility:hidden}#stmt,#stmt *{visibility:visible}#stmt{position:absolute;left:0;top:0;width:100%;background:#fff;padding:0}.noprint{display:none!important}.sheet{border-radius:0;padding:0}}
+button.ok{background:linear-gradient(135deg,#1c9a55,#2fbf71)}button.no{background:linear-gradient(135deg,#d23c3c,#e8625e)}input[type=checkbox]{width:auto}
+.src-A{background:#dcebff;color:#174a94}.src-L{background:#ffe5c7;color:#9a4a00}
+</style>
+</head>
+<body>
+<div class="top"><h1>✚ CCH On-Call Reports</h1><p>Chinchpada Christian Hospital · Name-wise and department-wise on-call history</p></div>
+<div class="wrap">
+  <div class="card auth" id="lock"><h2>🔒 Administration</h2><label for="pin">Admin PIN</label><input id="pin" type="password" autocomplete="off" placeholder="Enter admin PIN">
+    <div class="row"><button onclick="unlock()">Unlock</button></div><div class="msg" id="lockMsg">Checking access…</div></div>
+  <div id="app" class="hide">
+    <div class="card"><h2>Filters</h2>
+      <div class="grid"><div><label for="from">From</label><input id="from" type="date"></div><div><label for="to">To</label><input id="to" type="date"></div>
+        <div><label for="dept">Department</label><select id="dept"></select></div><div><label for="name">Staff member</label><select id="name"></select></div>
+        <div><label for="source">Source</label><select id="source"><option>All</option><option>App</option><option>Late Form</option></select></div>
+        <div><label for="status">Approval</label><select id="status"><option>All except rejected</option><option>Pending</option><option>Verified</option><option>Rejected</option><option>Everything</option></select></div></div>
+      <div class="row"><button onclick="load()">Show report</button><button class="alt" onclick="quick('month')">This month</button><button class="alt" onclick="quick('last')">Last month</button><button class="alt" onclick="allPending()">All pending</button><button class="warn" onclick="csv()">Download CSV</button></div>
+      <div class="msg" id="msg"></div></div>
+    <div id="results" class="hide">
+      <div class="stats" id="stats"></div>
+      <div class="card"><h2>By person</h2><div class="tw"><table id="people"><thead><tr><th>Name</th><th>Department</th><th>On-calls</th><th>Hours</th><th>Verified</th><th>Pending</th><th></th></tr></thead><tbody></tbody></table></div></div>
+      <div class="card"><h2>All on-calls in this period</h2>
+        <div class="row" style="margin:0 0 12px"><button class="ok" onclick="bulk('Verified')">✔ Verify selected</button><button class="no" onclick="bulk('Rejected')">✖ Reject selected</button><button class="alt" onclick="selectPending()">Select all pending</button><span class="msg" id="actMsg" style="margin:0"></span></div>
+        <div class="tw"><table id="entries"><thead><tr><th><input type="checkbox" onclick="toggleAll(this)"></th><th>Name</th><th>Dept</th><th>Start</th><th>End</th><th>Hours</th><th>Reason</th><th>MRN</th><th>Status</th><th>Source · via</th><th>Photo</th><th>Approve</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+  </div>
+</div>
+<div id="stmt"><div class="row noprint" style="margin:0 auto 12px;max-width:900px"><button onclick="window.print()">🖨 Print</button><button class="alt" onclick="closeStmt()">Close</button>
+  <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="mrnOn" style="width:auto" onchange="renderStmt()"> Show MRN</label></div><div class="sheet" id="sheet"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const API_URL = window.CCH_API_URL || '';
+const IN_GAS = !!(window.google && google.script && google.script.run) && !API_URL;
+function call(fn, ...args){
+  return new Promise((res, rej) => {
+    if (IN_GAS) return google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(new Error(e.message || String(e))))[fn](...args);
+    fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:fn, args:args}) })
+      .then(r => r.json()).then(j => j.error ? rej(new Error(j.error)) : res(j.result)).catch(() => rej(new Error('No connection')));
+  });
+}
+let TOKEN = '', F = null, current = null, stmtIdx = -1;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lockMsg(t, bad){ $('lockMsg').textContent = t; $('lockMsg').className = 'msg' + (bad ? ' bad' : ''); }
+function tryLogin(pin){
+  call('adminLogin', pin).then(r => { if (r && r.ok) { TOKEN = r.token; $('lock').classList.add('hide'); $('app').classList.remove('hide'); init(); return; } lockMsg((r && r.msg) || 'Access denied.', !(r && r.needPin)); })
+    .catch(e => lockMsg(e.message, true));
+}
+function unlock(){ lockMsg('Checking…'); tryLogin($('pin').value); }
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+tryLogin('');
+function expired(e){
+  if (/Session expired/.test(e.message)) { TOKEN = ''; $('app').classList.add('hide'); $('lock').classList.remove('hide'); lockMsg('Session expired. Enter the PIN again.', true); }
+  else $('msg').innerHTML = '<span style="color:#d23c3c">' + esc(e.message) + '</span>';
+}
+function init(){ call('getReportFilters', TOKEN).then(r => { F = r; r.depts.forEach(x => $('dept').add(new Option(x, x))); r.names.forEach(x => $('name').add(new Option(x, x))); $('status').value = 'Pending'; $('from').value = F.lastStart; $('to').value = F.today; load(); }).catch(expired); }
+function quick(w){ if (w === 'month') { $('from').value = F.monthStart; $('to').value = F.today; } if (w === 'last') { $('from').value = F.lastStart; $('to').value = F.lastEnd; } load(); }
+function load(){
+  $('msg').textContent = 'Loading…';
+  call('getReportData', TOKEN, { from: $('from').value, to: $('to').value, dept: $('dept').value, name: $('name').value, status: $('status').value, source: $('source').value }).then(r => {
+    current = r; $('results').classList.remove('hide'); const s = r.summary; $('msg').textContent = s.count + ' on-call entries shown.';
+    $('stats').innerHTML = [['Total on-calls', s.count, '#1b5fc4'], ['Total hours', s.hours, '#0b8f8a'], ['Verified', s.verified, '#1c9a55'], ['Pending', s.pending, '#d98e04'], ['Rejected', s.rejected, '#d23c3c']]
+      .map(x => '<div class="stat" style="background:' + x[2] + '"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+    $('people').querySelector('tbody').innerHTML = r.people.length ? r.people.map((p, i) => '<tr><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.dept) + '</td><td>' + p.count + '</td><td>' + p.hours + '</td><td>' + p.verified + '</td><td>' + p.pending +
+      '</td><td><button class="sm" onclick="stmt(' + i + ')">🖨 Statement</button></td></tr>').join('') : '<tr><td colspan="7">No on-calls found.</td></tr>';
+    $('entries').querySelector('tbody').innerHTML = r.entries.length ? r.entries.map((x, i) => '<tr><td><input type="checkbox" class="sel" data-i="' + i + '"></td><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.dept) + '</td><td>' + esc(x.start) + '</td><td>' + esc(x.end) + '</td><td>' + x.hours +
+      '</td><td>' + esc(x.reason) + '</td><td>' + esc(x.mrn) + '</td><td><span class="chip c-' + esc(x.status) + '">' + esc(x.status) + '</span></td><td>' + '<span class="chip src-' + (x.source === 'Late Form' ? 'L' : 'A') + '">' + esc(x.source || '') + '</span> ' + esc(x.presence || '') +
+      '</td><td>' + (x.photo ? '<a target="_blank" rel="noopener" href="' + esc(x.photo) + '">📷 View</a>' : '—') +
+      '</td><td><button class="sm ok" onclick="act(' + i + ',\'Verified\')">✔</button> <button class="sm no" onclick="act(' + i + ',\'Rejected\')">✖</button> <button class="sm alt" onclick="act(' + i + ',\'Pending\')">↺</button></td></tr>').join('') : '<tr><td colspan="12">No entries in this range.</td></tr>';
+  }).catch(expired);
+}
+function allPending(){ $('status').value = 'Pending'; $('from').value = '2020-01-01'; $('to').value = F.today; load(); }
+function itemOf(i){ const x = current.entries[i]; return { row: x.row, startMs: x.startMs, name: x.name }; }
+function act(i, st){ setSt([itemOf(i)], st); }
+function bulk(st){ const idx = [...document.querySelectorAll('.sel:checked')].map(c => +c.dataset.i); if (!idx.length) { $('actMsg').textContent = 'Tick the entries first.'; return; } setSt(idx.map(itemOf), st); }
+function selectPending(){ document.querySelectorAll('.sel').forEach(c => c.checked = current.entries[+c.dataset.i].status === 'Pending'); }
+function toggleAll(b){ document.querySelectorAll('.sel').forEach(c => c.checked = b.checked); }
+function setSt(items, st){ $('actMsg').textContent = 'Saving…'; call('setStatus', TOKEN, items, st).then(r => { $('actMsg').textContent = r.done + ' entr' + (r.done === 1 ? 'y' : 'ies') + ' updated.'; load(); }).catch(expired); }
+function stmt(i){ stmtIdx = i; $('mrnOn').checked = false; renderStmt(); $('stmt').style.display = 'block'; window.scrollTo(0,0); }
+function closeStmt(){ $('stmt').style.display = 'none'; }
+function renderStmt(){
+  const p = current.people[stmtIdx], rows = current.entries.filter(e => e.name === p.name && e.dept === p.dept), m = $('mrnOn').checked;
+  $('sheet').innerHTML = '<h3>✚ Chinchpada Christian Hospital</h3><h4>On-Call Statement</h4>' +
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b style="font-size:18px">' + esc(p.name) + '</b><br>' + esc(p.dept) + '</div>' +
+    '<div style="text-align:right">Period: ' + esc($('from').value) + ' to ' + esc($('to').value) + '<br>On-calls: <b>' + p.count + '</b> · Hours: <b>' + p.hours + '</b></div></div>' +
+    '<table><thead><tr><th>#</th><th>Start</th><th>End</th><th>Hours</th><th>Details</th>' + (m ? '<th>MRN</th>' : '') + '<th>Status</th></tr></thead><tbody>' +
+    rows.map((x, k) => '<tr><td>' + (k+1) + '</td><td>' + esc(x.start) + '</td><td>' + esc(x.end) + '</td><td>' + x.hours + '</td><td>' + esc(x.reason) + '</td>' + (m ? '<td>' + esc(x.mrn) + '</td>' : '') + '<td>' + esc(x.status) + '</td></tr>').join('') +
+    '<tr><td></td><td></td><td><b>TOTAL</b></td><td><b>' + p.hours + '</b></td><td></td>' + (m ? '<td></td>' : '') + '<td></td></tr></tbody></table>' +
+    '<div class="sig"><div>Prepared by</div><div>Supervisor</div><div>Date</div></div>';
+}
+function csv(){
+  if (!current) return;
+  const head = ['Name','Department','Start','End','Hours','Reason','MRN','Status','Source','Mode','Presence','Place','Person','Photo'];
+  const rows = [head].concat(current.entries.map(x => [x.name,x.dept,x.start,x.end,x.hours,x.reason,x.mrn,x.status,x.source,x.mode,x.presence,x.place,x.person,x.photo]));
+  const text = rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + text], {type:'text/csv'})); a.download = 'CCH_OnCall_Report.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>

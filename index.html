@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b8f8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>CCH On-Call</title>
+<style>
+:root{--bg:#eaf3f6;--card:#fff;--ink:#12304a;--mute:#5f7a8f;--line:#d3e1ea;--field:#f6fafc;--a:#0b8f8a;--b:#1b5fc4;--ok:#1c9a55;--bad:#d23c3c;--shadow:0 6px 18px rgba(18,48,74,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1822;--card:#15273a;--ink:#e8f1f7;--mute:#9db4c6;--line:#27425a;--field:#0f1e2d;--shadow:0 6px 18px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:40px}
+.top{background:linear-gradient(135deg,#0b8f8a,#1b5fc4);color:#fff;padding:22px 18px 62px;position:relative;overflow:hidden}
+.top::before,.top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.top::before{width:190px;height:190px;right:-50px;top:-70px}.top::after{width:120px;height:120px;right:70px;bottom:-60px}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:46px;height:46px;border-radius:13px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.2)}.logo svg{width:28px;height:28px}
+.brand h1{margin:0;font-size:19px;line-height:1.2;font-weight:800}.brand p{margin:2px 0 0;font-size:13px;opacity:.9}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.clock{font-size:13px}.clock b{font-size:20px;font-weight:800;margin-right:6px}
+.pill{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
+.pill.good{background:#d7f5e3;color:#0f6b38;border-color:#b6ebcb}.pill.badp{background:#ffe0e0;color:#a12323;border-color:#ffc4c4}
+.wrap{max-width:460px;margin:-40px auto 0;padding:0 14px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px}.dot{width:10px;height:10px;border-radius:50%;flex:none}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 5px}label:first-of-type{margin-top:0}
+input[type=text],input[type=password],input[type=datetime-local],select{width:100%;padding:13px 14px;font-size:16px;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:12px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(11,143,138,.18)}
+.err input,.err select,.err.depts,.err .photo,.err .opts{border-color:var(--bad)!important}
+.hint{display:none;color:var(--bad);font-size:12px;font-weight:700;margin-top:5px}.err .hint{display:block}
+.sub{font-size:12.5px;color:var(--mute);margin:-6px 0 10px;font-weight:600;line-height:1.4}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{--c:#0b8f8a;--cs:#0b8f8a22;border:2px solid var(--line);background:var(--field);border-radius:16px;padding:16px 8px 13px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink)}
+.mode .ic{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 8px;border-radius:14px;background:var(--cs);font-size:22px}
+.mode .nm{font-size:15px;font-weight:800;display:block}.mode .sb{font-size:12px;color:var(--mute);display:block;margin-top:3px;line-height:1.3}
+.mode.sel{border-color:var(--c);background:var(--cs);box-shadow:0 0 0 3px var(--cs)}.mode.sel .ic{background:var(--c);color:#fff}
+.me{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#e3f6ec;color:#12683a;font-weight:800;font-size:15px}
+@media (prefers-color-scheme:dark){.me{background:#143a2a;color:#9be3bc}}
+.depts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;border:2px solid transparent;border-radius:14px;padding:2px}
+.dept{--c:#0b8f8a;--cs:#0b8f8a22;border:2px solid var(--line);background:var(--field);border-radius:14px;padding:12px 4px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink)}
+.dept .ic{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:12px;background:var(--cs);font-size:22px}
+.dept .nm{font-size:12.5px;font-weight:700;line-height:1.2;display:block}
+.dept.sel{border-color:var(--c);background:var(--cs);box-shadow:0 0 0 3px var(--cs)}.dept.sel .ic{background:var(--c);color:#fff}
+.chips,.opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.opts{border:2px solid transparent;border-radius:14px;padding:2px;margin-bottom:0}
+.chip{border:2px solid var(--line);background:var(--field);color:var(--ink);font-weight:700;font-size:15px;padding:10px 15px;border-radius:999px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.opt{flex:1;min-width:96px;border:2px solid var(--line);background:var(--field);color:var(--ink);font-weight:800;font-size:14px;padding:12px 6px;border-radius:14px;cursor:pointer;font-family:inherit}
+.opt.on{background:#f39c12;border-color:#f39c12;color:#fff}
+.calc{font-size:13px;font-weight:700;color:var(--a);margin-top:8px;min-height:18px}
+.photo{border:2px dashed var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;background:var(--field)}
+.photo button{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f39c12,#e67e22);cursor:pointer;font-family:inherit}
+.photo img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:none}.photo .rm{background:none;color:var(--bad);padding:6px;font-size:13px;display:none}
+.photo .tx{font-size:12px;color:var(--mute);font-weight:600;flex:1}
+.go{width:100%;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#0b8f8a,#1b5fc4);box-shadow:0 8px 18px rgba(27,95,196,.35);display:flex;align-items:center;justify-content:center;gap:10px}
+.go:disabled{opacity:.75}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;display:none}.go.busy .spin{display:block}@keyframes sp{to{transform:rotate(360deg)}}
+.note{border-radius:14px;padding:13px 14px;font-size:14px;font-weight:600;margin-top:14px;display:none;line-height:1.4}
+.note.bad{background:#ffe4e4;color:#8f1f1f;border:1px solid #f5b8b8}.note.info{background:#e3f0ff;color:#174a94;border:1px solid #b9d5f7}
+@media (prefers-color-scheme:dark){.note.bad{background:#3a1c1f;color:#ffb4b4;border-color:#6b2c31}.note.info{background:#14304f;color:#a9cdf5;border-color:#285684}}
+.install{display:none;background:linear-gradient(135deg,#e3f0ff,#d3e8ff);border:1px solid #b9d5f7;color:#174a94;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;margin-bottom:14px}
+.install b{font-weight:800}.install button{border:0;background:none;color:#174a94;font-weight:800;cursor:pointer;font-family:inherit;font-size:13px;padding:4px 0 0}
+@media (prefers-color-scheme:dark){.install{background:#14304f;border-color:#285684;color:#a9cdf5}.install button{color:#a9cdf5}}
+.late{background:linear-gradient(135deg,#fff4d6,#ffe8b0);border:1px solid #f2d27a;color:#6b4b00;border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.45}.late a{color:#8a5a00;font-weight:800}
+@media (prefers-color-scheme:dark){.late{background:#3a2f12;border-color:#6b5520;color:#f3d9a0}.late a{color:#ffcf6b}}
+.adm{font-size:12px;color:var(--mute);font-weight:700;text-decoration:none}
+#done{display:none;text-align:center;padding:26px 18px}
+.big{width:92px;height:92px;margin:4px auto 14px}
+.big circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:252;stroke-dashoffset:252;animation:dr .6s ease forwards}
+.big path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .4s .5s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+#done h2{justify-content:center;font-size:22px;margin:0 0 6px}#done p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.recap{display:inline-flex;align-items:center;gap:8px;margin:16px 0 4px;padding:9px 14px;border-radius:999px;font-weight:800;font-size:14px;color:#fff}
+.again{margin-top:18px;background:var(--field);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.big circle,.big path{animation:none;stroke-dashoffset:0}}
+.clockbig{font-size:46px;font-weight:800;line-height:1;letter-spacing:-1px}.datebig{font-size:15px;font-weight:700;margin-top:4px;opacity:.95}
+.fromline{margin-top:12px;position:relative;z-index:1;font-size:14px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:9px 12px;border-radius:12px;line-height:1.4}
+.nowline{font-size:14px;font-weight:800;color:var(--a);background:var(--field);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.4}
+.latebig{background:linear-gradient(135deg,#ffb347,#f2711c);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 20px rgba(242,113,28,.35)}
+.latebig .lt{font-size:19px;font-weight:800;margin-bottom:6px}.latebig p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.lbtn{display:block;text-align:center;background:#fff;color:#c2540a;font-weight:800;font-size:18px;padding:15px;border-radius:14px;text-decoration:none}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#e3f6ec,#d3f1e2);border:2px solid #9fdcb9;color:#12683a;border-radius:14px;padding:12px 14px;margin-bottom:6px;line-height:1.35}
+.welcome b{font-size:20px}.welcome button{border:2px solid #12683a;background:#fff;color:#12683a;border-radius:10px;padding:8px 12px;font-weight:800;font-family:inherit;cursor:pointer}
+@media (prefers-color-scheme:dark){.welcome{background:#143a2a;border-color:#2c7a52;color:#9be3bc}.welcome button{background:#0f1e2d;color:#9be3bc;border-color:#9be3bc}}
+.rem{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--mute);margin-top:12px}.rem input{width:auto}
+.modal{position:fixed;inset:0;background:rgba(8,20,32,.6);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:12px}
+.mbox{background:var(--card);color:var(--ink);width:100%;max-width:460px;border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4);max-height:92vh;overflow:auto}
+.mq{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:8px}
+.whobox{border:3px solid var(--a);border-radius:16px;padding:14px;text-align:center;background:var(--field);margin-bottom:12px}
+.whobox .big2{font-size:28px;font-weight:800;line-height:1.15}.whobox .dp{font-size:15px;font-weight:700;margin-top:4px;color:var(--mute)}
+.cfrow{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.cfrow span:first-child{width:76px;flex:none;color:var(--mute);font-weight:700}.cfrow span:last-child{font-weight:700;flex:1;word-break:break-word}
+.linkbtn{display:block;width:100%;background:none;border:0;color:var(--bad);font-weight:800;font-size:14px;padding:12px;cursor:pointer;font-family:inherit}
+.pen{border:2px solid var(--b);background:#fff;color:var(--b);border-radius:10px;padding:5px 10px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;margin-left:6px}
+@media (prefers-color-scheme:dark){.pen{background:#0f1e2d}}
+</style>
+<script>window.CCH_API_URL = window.CCH_API_URL || '';</script>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="26" rx="2.5" fill="#d23c3c"/><rect x="3" y="12" width="26" height="8" rx="2.5" fill="#d23c3c"/></svg></div>
+    <div><h1>Chinchpada Christian Hospital</h1><p>On-call register</p></div>
+  </div>
+  <div class="meta"><div><div class="clockbig" id="time">--:--</div><div class="datebig" id="date"></div></div><div class="pill" id="loc">Loading…</div></div>
+  <div class="fromline" id="fromLine"></div>
+</div>
+
+<div class="wrap">
+ <div id="formView">
+  <div class="install" id="install"><span id="installTxt"></span><br><button id="installBtn" style="display:none">📲 Install now</button> <button id="installX">Hide</button></div>
+
+  <div class="latebig"><div class="lt">📝 Missed an entry this month?</div>
+    <p>If you have <b>not yet recorded all your on-calls this month</b>, please enter them now using the Late Entry form.<br><b>On-call will be calculated only from the entries recorded in this register.</b></p>
+    <a class="lbtn" id="lateBtn" href="#" target="_blank" rel="noopener" style="display:none">📝 Add a missed on-call</a>
+    <span id="lateNoLink" style="display:none;font-weight:700">Ask your supervisor for the Late Entry form link.</span></div>
+
+  <div class="card">
+    <h2><span class="dot" style="background:#0b8f8a"></span>What are you doing?</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-m="start" style="--c:#0b8f8a;--cs:#0b8f8a22"><span class="ic">▶</span><span class="nm">Starting on-call</span><span class="sb">I will tell you until when</span></button>
+      <button type="button" class="mode" data-m="finish" style="--c:#e67e22;--cs:#e67e2222"><span class="ic">⏹</span><span class="nm">Finished on-call</span><span class="sb">I will tell you when I started</span></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot" style="background:#8e44ad"></span>Who are you</h2>
+    <div class="welcome" id="welcome" style="display:none"><div>👋 Welcome back<br><b id="wName"></b> <span id="wDept"></span></div><button type="button" id="wNot">Not me</button></div>
+    <label id="deptLbl">Department</label>
+    <div id="fDept"><div class="depts" id="depts"></div><span class="hint">Choose your department.</span></div>
+    <div class="me" id="whoMe"></div>
+    <div id="whoPick" style="display:none">
+      <div id="fName"><label for="name">Your name</label><select id="name"></select><span class="hint">Choose your name.</span></div>
+      <div id="fPin"><label for="pin">Your PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN from your supervisor"><span class="hint">Enter your PIN (4 to 8 digits).</span></div>
+      <label class="rem"><input type="checkbox" id="remember"> Remember me on this device</label>
+    </div>
+  </div>
+
+  <div class="card" id="cStart">
+    <h2><span class="dot" style="background:#1b5fc4"></span>On call until when?</h2>
+    <div class="nowline">▶ Your on-call starts <b id="nowSW">NOW</b>: <span id="nowS"></span> <button type="button" class="pen" id="penS">✏ Edit</button></div>
+    <div id="editSBox" style="display:none;margin-bottom:12px"><div id="fStartEdit"><label for="startEdit">Actual start time</label><input id="startEdit" type="datetime-local"><span class="hint">Pick a time in the last 48 hours (not in the future).</span></div>
+      <div class="sub" style="margin:6px 0 0">Change this only if you are entering late.</div></div>
+    <div class="chips" id="chipsEnd"><button type="button" class="chip" data-h="2">2 h</button><button type="button" class="chip" data-h="4">4 h</button><button type="button" class="chip" data-h="8">8 h</button><button type="button" class="chip" data-h="12">12 h</button></div>
+    <div id="fEnd"><label for="dutyEnd">Date and time</label><input id="dutyEnd" type="datetime-local"><span class="hint">Choose a time in the future.</span></div>
+  </div>
+
+  <div class="card" id="cFinish" style="display:none">
+    <h2><span class="dot" style="background:#e67e22"></span>When did you start?</h2>
+    <div class="nowline">⏹ Your on-call ends <b id="nowFW">NOW</b>: <span id="nowF"></span> <button type="button" class="pen" id="penE">✏ Edit</button></div>
+    <div id="editEBox" style="display:none;margin-bottom:12px"><div id="fEndEdit"><label for="endEdit">Actual end time</label><input id="endEdit" type="datetime-local"><span class="hint">End time must be after you started and not in the future.</span></div>
+      <div class="sub" style="margin:6px 0 0">Change this only if you are entering late.</div></div>
+    <div class="sub">Tap how long ago, or pick the exact time (up to 48 hours back).</div>
+    <div class="chips" id="chipsAgo"><button type="button" class="chip" data-h="1">1 h ago</button><button type="button" class="chip" data-h="2">2 h ago</button><button type="button" class="chip" data-h="3">3 h ago</button><button type="button" class="chip" data-h="4">4 h ago</button><button type="button" class="chip" data-h="6">6 h ago</button><button type="button" class="chip" data-h="8">8 h ago</button><button type="button" class="chip" data-h="12">12 h ago</button><button type="button" class="chip" data-h="24">24 h ago</button></div>
+    <div id="fStartAt"><label for="startAt">Or exact start time</label><input id="startAt" type="datetime-local"><span class="hint">Tell us when you started (within the last 48 hours).</span></div>
+    <div class="calc" id="calc"></div>
+  </div>
+
+  <div class="card" id="cDriver" style="display:none">
+    <h2><span class="dot" style="background:#f39c12"></span>Trip details</h2>
+    <div id="fTrip"><label>What did you do?</label><div class="opts" id="trips"></div><span class="hint">Choose one.</span></div>
+    <div id="fPlace"><label for="place">Place name</label><input id="place" type="text" placeholder="e.g. Nandurbar civil hospital"><span class="hint">Enter the place.</span></div>
+    <div id="fPerson"><label for="person">Person picked up / dropped</label><input id="person" type="text" placeholder="Name of the person"><span class="hint">Enter the person's name.</span></div>
+  </div>
+
+  <div class="card" id="cCase">
+    <h2><span class="dot" style="background:#e84a7f"></span>Case details</h2>
+    <div id="fReasonOpts" style="display:none"><label id="roLbl">What was the call for?</label><div class="chips" id="reasonOpts"></div><span class="hint">Choose at least one.</span></div>
+    <div id="fReason"><label for="reason" id="reasonLbl">Reason for call</label><input id="reason" type="text" placeholder="e.g. Emergency appendectomy"><span class="hint">Enter the reason.</span></div>
+    <div id="fMrn"><label for="mrn" id="mrnLbl">Patient MRN</label><input id="mrn" type="text" autocapitalize="characters" autocomplete="off" placeholder="e.g. MRN123456"><span class="hint">MRN: 4 to 15 letters, numbers or hyphens.</span></div>
+  </div>
+
+  <div class="card" id="cPhoto" style="display:none">
+    <h2><span class="dot" style="background:#f39c12"></span><span id="pTitle">Photo (optional)</span></h2>
+    <div class="sub">Vehicle, odometer or trip sheet. Never photograph patients.</div>
+    <div id="fPhoto"><div class="photo"><button type="button" id="pBtn">📷 Take photo</button><img id="pImg" alt=""><span class="tx" id="pTx">No photo added</span><button type="button" class="rm" id="pRm">Remove</button></div>
+      <input id="pFile" type="file" accept="image/*" capture="environment" style="display:none"><span class="hint">A photo is required for your department.</span></div>
+  </div>
+
+  <button class="go" id="btn" onclick="go()"><span class="spin"></span><span id="btnTxt">Record on-call</span></button>
+  <div class="note" id="msg"></div>
+  <p style="text-align:center;margin-top:18px"><a class="adm" id="admLink" href="report.html" target="_top">🔒 Admin reports</a></p>
+ </div>
+
+ <div class="card" id="done">
+  <svg class="big" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M32 52l13 13 24-28"/></svg>
+  <h2 id="doneTitle">Recorded</h2><p id="doneMsg"></p><div class="recap" id="recap"></div>
+  <button class="go again" onclick="again()"><span>Done</span></button>
+ </div>
+</div>
+
+<div class="modal" id="confirm"><div class="mbox">
+  <div class="mq">PLEASE CHECK BEFORE SAVING: is this entry for you?</div>
+  <div class="whobox" id="cfWhoBox"><div class="big2" id="cfWho"></div><div class="dp" id="cfDept"></div></div>
+  <div id="cfRows"></div>
+  <button class="go" id="cfYes" style="margin-top:14px">✔ Yes, this is me. Save</button>
+  <button class="go again" id="cfNo" style="margin-top:10px">← Go back and edit</button>
+  <button class="linkbtn" id="cfNot" type="button">Not me? Choose a different name</button>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id), p2 = n => String(n).padStart(2,'0');
+const API_URL = window.CCH_API_URL || '';
+const IN_GAS = !!(window.google && google.script && google.script.run) && !API_URL;
+let editS = false, editE = false, pcTimer = null;
+let CFG = null, TOKEN = '', PCKEY = '', reasonSel = new Set(), dept = '', mode = 'start', photoData = '', hoursAgo = 0, trip = '';
+const LOOK = {'OT Nurse':['⚕️','#0b8f8a'],'Lab':['🧪','#8e44ad'],'X-Ray':['🦴','#2b7de0'],'Driver':['🚑','#f39c12'],'Maintenance':['🔧','#c0562b'],'Duty JMO':['👨‍⚕️','#e84a7f']};
+const MODE_TXT = {start:['Start on-call','On-call started'], finish:['Save my on-call','On-call recorded']};
+
+function detectPlatform(){ const ua = navigator.userAgent || ''; const mob = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); return mob ? 'Phone' : 'PC'; }
+const PLATFORM = detectPlatform();
+$('fromLine').innerHTML = (PLATFORM === 'PC' ? '💻 Logging in from: <b>Computer</b>' : '📱 Logging in from: <b>Phone</b>') + ' · your entry is recorded at the time you press the button';
+function call(fn, ...args){
+  return new Promise((res, rej) => {
+    if (IN_GAS) return google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(new Error(e.message || String(e))))[fn](...args);
+    fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:fn, args:args}) })
+      .then(r => r.json()).then(j => j.error ? rej(new Error(j.error)) : res(j.result))
+      .catch(() => rej(new Error('No connection. Check your internet and try again.')));
+  });
+}
+function getParams(){
+  return new Promise(res => {
+    if (IN_GAS && google.script.url) google.script.url.getLocation(l => res((l && l.parameter) || {}));
+    else res(Object.fromEntries(new URLSearchParams(location.search)));
+  });
+}
+function localStr(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes()); }
+function note(t,c){ const m=$('msg'); m.textContent=t; m.className='note '+c; m.style.display='block'; }
+function clearNote(){ $('msg').style.display='none'; }
+function device(){ try { let d = localStorage.getItem('oc_dev'); if (!d) { d = Math.random().toString(36).slice(2,10); localStorage.setItem('oc_dev', d); } return d; } catch(e){ return ''; } }
+
+function tick(){ const d=new Date(), t=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}), dd=d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  $('time').textContent = t; $('date').textContent = d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('nowS').textContent = editS ? 'edit the time below' : t + ', ' + dd; $('nowF').textContent = editE ? 'edit the time below' : t + ', ' + dd;
+  $('nowSW').textContent = editS ? 'AT' : 'NOW'; $('nowFW').textContent = editE ? 'AT' : 'NOW'; }
+tick(); setInterval(tick,20000);
+
+// ---- start-up ----
+(async function(){
+  const params = await getParams(); TOKEN = params.t || '';
+  PCKEY = params.pc || ''; try { if (PCKEY) localStorage.setItem('oc_pc', PCKEY); else PCKEY = localStorage.getItem('oc_pc') || ''; } catch(e){}
+  try { CFG = await call('apiInit', {t: TOKEN, dept: params.dept || '', pc: PCKEY}); }
+  catch(e){ $('loc').textContent = 'Cannot load'; $('loc').className = 'pill badp'; return note('Could not start the app: ' + e.message, 'bad'); }
+  build(); presenceBadge();
+  if (CFG.lateUrl) { $('lateBtn').href = CFG.lateUrl; $('lateBtn').style.display = 'block'; } else $('lateNoLink').style.display = 'block';
+  if (IN_GAS) $('admLink').href = CFG.appUrl + '?mode=report';
+  let sn = '', sd = '';
+  if (PLATFORM === 'PC') { $('remember').checked = false; $('remember').parentElement.style.display = 'none'; try { localStorage.removeItem('oc_name'); localStorage.removeItem('oc_dept'); } catch(e){} }   // shared computers never remember a person
+  else { $('remember').checked = true; try { sn = localStorage.getItem('oc_name') || ''; sd = localStorage.getItem('oc_dept') || ''; } catch(e){} }
+  if (sd) pick(sd);
+  if (CFG.preDept) pick(CFG.preDept);
+  tryWelcome(sn, sd);
+  setMode('start'); installTip();
+})();
+
+function build(){
+  const box = $('depts');
+  CFG.depts.forEach(d => {
+    const l = LOOK[d] || ['🏥','#0b8f8a'], b = document.createElement('button');
+    b.type = 'button'; b.className = 'dept'; b.dataset.d = d; b.style.setProperty('--c', l[1]); b.style.setProperty('--cs', l[1] + '22');
+    b.innerHTML = '<span class="ic">' + l[0] + '</span><span class="nm"></span>'; b.querySelector('.nm').textContent = d;
+    b.onclick = () => pick(d); box.appendChild(b);
+  });
+  CFG.trips.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = t; b.onclick = () => {
+    trip = t; document.querySelectorAll('#trips .opt').forEach(x => x.classList.toggle('on', x === b)); $('fTrip').classList.remove('err'); }; $('trips').appendChild(b); });
+  if (!CFG.pinRequired) $('fPin').style.display = 'none';
+}
+function pick(d){
+  const b = [...document.querySelectorAll('.dept')].find(x => x.dataset.d === d); if (!b) return;
+  document.querySelectorAll('.dept').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); dept = d;
+  $('fDept').classList.remove('err'); refreshWho(); refreshDept();
+}
+function usingMe(){ return !!(CFG.me && dept && CFG.me.depts.indexOf(dept) > -1); }
+function tryWelcome(sn, sd){   // "Welcome back": skip department and name when this device knows who it is
+  if (!sn || !sd || dept !== sd || usingMe() || (CFG.roster[sd] || []).indexOf(sn) < 0) return;
+  $('name').value = sn; $('remember').checked = true; setCompact(true, sn, sd);
+}
+function setCompact(on, n, d){
+  $('welcome').style.display = on ? 'flex' : 'none'; $('deptLbl').style.display = on ? 'none' : ''; $('fDept').style.display = on ? 'none' : ''; $('fName').style.display = on ? 'none' : '';
+  if (on) { $('wName').textContent = n; $('wDept').textContent = d; }
+}
+$('wNot').onclick = () => { setCompact(false); $('name').value = ''; try { localStorage.removeItem('oc_name'); } catch(e){} };
+function refreshWho(){
+  const me = $('whoMe'), pk = $('whoPick'), sel = $('name'); me.style.display = 'none'; pk.style.display = 'none'; clearNote();
+  if (!dept) return;
+  if (usingMe()) { me.textContent = 'Signed in as ' + CFG.me.name; me.style.display = 'block'; return; }
+  const names = CFG.roster[dept] || [];
+  if (!names.length) return note('No staff are listed for ' + dept + ' yet. Ask your supervisor to add you.','bad');
+  sel.innerHTML = '<option value="">Select your name…</option>';
+  names.forEach(n => { const o = document.createElement('option'); o.value = o.textContent = n; sel.appendChild(o); });
+  if (PLATFORM !== 'PC') { try { const s = localStorage.getItem('oc_name'); if (s && names.indexOf(s) > -1) sel.value = s; } catch(e){} }
+  pk.style.display = 'block';
+}
+function refreshDept(){
+  const drv = dept === 'Driver';
+  $('cDriver').style.display = drv ? 'block' : 'none'; $('cCase').style.display = drv ? 'none' : 'block';
+  $('cPhoto').style.display = (dept && CFG.photoDepts.indexOf(dept) > -1) ? 'block' : 'none';
+  $('pTitle').textContent = (CFG.photoReq.indexOf(dept) > -1) ? 'Photo (required)' : 'Photo (optional)';
+  $('mrnLbl').textContent = CFG.mrnOptional.indexOf(dept) > -1 ? 'Patient MRN (optional)' : 'Patient MRN';
+  buildReasons();
+}
+function buildReasons(){
+  reasonSel.clear(); const ro = (CFG.reasonOptions || {})[dept], box = $('reasonOpts'); box.innerHTML = '';
+  $('fReasonOpts').style.display = ro ? 'block' : 'none'; $('fReason').style.display = ro ? 'none' : 'block';
+  $('reasonLbl').textContent = ro ? 'Other reason' : 'Reason for call';
+  if (!ro) return;
+  ro.options.concat(['Other']).forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t;
+    b.onclick = () => {
+      if (reasonSel.has(t)) reasonSel.delete(t); else { if (!ro.multi) { reasonSel.clear(); box.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); } reasonSel.add(t); }
+      b.classList.toggle('on', reasonSel.has(t)); $('fReasonOpts').classList.remove('err'); $('fReason').style.display = reasonSel.has('Other') ? 'block' : 'none';
+    };
+    box.appendChild(b);
+  });
+}
+function composeReason(){
+  const ro = (CFG.reasonOptions || {})[dept]; if (!ro) return $('reason').value.trim();
+  const parts = [...reasonSel].filter(x => x !== 'Other'); if (reasonSel.has('Other') && $('reason').value.trim()) parts.push($('reason').value.trim());
+  return parts.join(', ');
+}
+function togglePen(w){
+  const on = w === 'S' ? (editS = !editS) : (editE = !editE), box = $(w === 'S' ? 'editSBox' : 'editEBox'), inp = $(w === 'S' ? 'startEdit' : 'endEdit'), pen = $(w === 'S' ? 'penS' : 'penE');
+  box.style.display = on ? 'block' : 'none'; pen.textContent = on ? '↺ Use current time' : '✏ Edit';
+  if (on) { const n = new Date(); inp.value = localStr(n); inp.max = localStr(n); inp.min = localStr(new Date(Date.now() - CFG.maxHoursAgo * 3600000)); } else { inp.value = ''; $(w === 'S' ? 'fStartEdit' : 'fEndEdit').classList.remove('err'); }
+  tick();
+}
+$('penS').onclick = () => togglePen('S'); $('penE').onclick = () => togglePen('E');
+function setMode(m){
+  if (editS) togglePen('S'); if (editE) togglePen('E');
+  mode = m; document.querySelectorAll('.mode').forEach(b => b.classList.toggle('sel', b.dataset.m === m));
+  $('cStart').style.display = m === 'start' ? 'block' : 'none'; $('cFinish').style.display = m === 'finish' ? 'block' : 'none';
+  $('btnTxt').textContent = MODE_TXT[m][0]; clearNote(); document.querySelectorAll('.err').forEach(x => x.classList.remove('err'));
+  const n = new Date(); $('dutyEnd').min = localStr(n); $('startAt').max = localStr(n); $('startAt').min = localStr(new Date(Date.now() - CFG.maxHoursAgo * 3600000));
+}
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => setMode(b.dataset.m));
+
+// ---- time pickers ----
+document.querySelectorAll('#chipsEnd .chip').forEach(c => c.onclick = () => {
+  document.querySelectorAll('#chipsEnd .chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
+  const d = new Date(Date.now() + (+c.dataset.h) * 3600000); d.setMinutes(Math.ceil(d.getMinutes()/5)*5, 0, 0);
+  $('dutyEnd').value = localStr(d); $('fEnd').classList.remove('err');
+});
+$('dutyEnd').oninput = () => document.querySelectorAll('#chipsEnd .chip').forEach(x => x.classList.remove('on'));
+document.querySelectorAll('#chipsAgo .chip').forEach(c => c.onclick = () => {
+  document.querySelectorAll('#chipsAgo .chip').forEach(x => x.classList.remove('on')); c.classList.add('on');
+  hoursAgo = +c.dataset.h; $('startAt').value = ''; $('fStartAt').classList.remove('err'); calc();
+});
+$('startAt').oninput = () => { hoursAgo = 0; document.querySelectorAll('#chipsAgo .chip').forEach(x => x.classList.remove('on')); calc(); };
+function calc(){
+  let s = null;
+  if (hoursAgo) s = new Date(Date.now() - hoursAgo * 3600000); else if ($('startAt').value) s = new Date($('startAt').value);
+  $('calc').textContent = s && !isNaN(s) ? 'You started about ' + s.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + (s.toDateString() !== new Date().toDateString() ? ' on ' + s.toLocaleDateString([], {day:'numeric', month:'short'}) : '') : '';
+}
+
+// ---- photo ----
+$('pBtn').onclick = () => $('pFile').click();
+$('pFile').onchange = () => {
+  const f = $('pFile').files[0]; if (!f) return; $('pTx').textContent = 'Preparing photo…';
+  compress(f, data => {
+    if (!data) { $('pTx').textContent = 'Could not read that photo. Try again.'; return; }
+    photoData = data; $('pImg').src = data; $('pImg').style.display = 'block'; $('pRm').style.display = 'inline-block';
+    $('pTx').textContent = 'Photo added (' + Math.round(data.length * 0.75 / 1024) + ' KB)'; $('fPhoto').classList.remove('err');
+  });
+};
+$('pRm').onclick = () => { photoData = ''; $('pFile').value = ''; $('pImg').style.display = 'none'; $('pRm').style.display = 'none'; $('pTx').textContent = 'No photo added'; };
+function compress(file, cb){
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => { const s = Math.min(1, 1280 / Math.max(img.width, img.height)), w = Math.round(img.width*s), h = Math.round(img.height*s);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img,0,0,w,h); URL.revokeObjectURL(url); cb(c.toDataURL('image/jpeg',0.7)); };
+  img.onerror = () => cb(null); img.src = url;
+}
+
+// ---- presence badge ----
+function presenceBadge(){
+  const pill = $('loc'), set = (t,c) => { pill.textContent = t; pill.className = 'pill ' + (c||''); };
+  if (PLATFORM === 'PC' && CFG.desktopAccess !== 'OFF') { if (CFG.desktopAccess === 'KEY' && !CFG.pcOk) return set('Computer not registered','badp'); pill.style.display = 'none'; return; }
+  if (TOKEN) return CFG.tokenOk ? set('✓ Scanned at hospital','good') : set('QR expired: scan again','badp');
+  if (!navigator.geolocation) return set('Location unavailable','badp');
+  if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(s => {
+    const up = () => s.state==='granted' ? set('Location allowed','good') : s.state==='denied' ? (CFG.locationMode === 'STRICT' ? set('Location blocked','badp') : set('Location off (entry still allowed)')) : set('Will ask for location'); up(); s.onchange = up;
+  }).catch(() => set('Will ask for location')); else set('Will ask for location');
+}
+
+// ---- submit ----
+function busy(b){ $('btn').disabled = b; $('btn').classList.toggle('busy', b); $('btnTxt').textContent = b ? 'Please wait' : MODE_TXT[mode][0]; }
+function go(){
+  clearNote();
+  const me = usingMe(), now = new Date(), drv = dept === 'Driver', mrnOpt = dept && CFG.mrnOptional.indexOf(dept) > -1;
+  const d = { mode:mode, dept:dept, name: me ? CFG.me.name : $('name').value, pin: me || !CFG.pinRequired ? '' : $('pin').value.trim(),
+    dutyEnd: mode==='start' ? $('dutyEnd').value : '', hoursAgo: mode==='finish' ? hoursAgo : 0, startAt: mode==='finish' && !hoursAgo ? $('startAt').value : '',
+    reason: drv ? '' : composeReason(), mrn: $('mrn').value.trim().toUpperCase(),
+    startOverride: mode === 'start' && editS ? $('startEdit').value : '', endOverride: mode === 'finish' && editE ? $('endEdit').value : '',
+    trip: trip, place: $('place').value.trim(), person: $('person').value.trim(),
+    token: TOKEN, platform: PLATFORM === 'PC' ? 'PC' : 'Phone', pc: PCKEY, device: device(), photo: (dept && CFG.photoDepts.indexOf(dept) > -1) ? photoData : '' };
+  const sA = d.startAt ? new Date(d.startAt) : null;
+  const checks = [
+    ['fDept', !!d.dept], ['fName', me || !!d.name], ['fPin', me || !CFG.pinRequired || /^\d{4,8}$/.test(d.pin)],
+    ['fEnd', mode !== 'start' || (!!d.dutyEnd && new Date(d.dutyEnd) > now)],
+    ['fStartAt', mode !== 'finish' || !!hoursAgo || (!!sA && sA <= now && (now - sA) / 36e5 <= CFG.maxHoursAgo)],
+    ['fStartEdit', !(mode === 'start' && editS) || okEdit($('startEdit').value, null)],
+    ['fEndEdit', !(mode === 'finish' && editE) || okEdit($('endEdit').value, startKnown())],
+    ['fTrip', !drv || !!trip], ['fPlace', !drv || d.place.length >= 2], ['fPerson', !drv || d.person.length >= 2],
+    ['fReasonOpts', drv || !(CFG.reasonOptions || {})[dept] || reasonSel.size > 0],
+    ['fReason', drv || d.reason.length >= 3 || ((CFG.reasonOptions || {})[dept] && !reasonSel.has('Other'))],
+    ['fMrn', (mrnOpt && !d.mrn) || /^[A-Z0-9-]{4,15}$/.test(d.mrn)],
+    ['fPhoto', !(CFG.photoReq.indexOf(dept) > -1) || !!photoData]
+  ];
+  let first = null; checks.forEach(([id, ok]) => { $(id).classList.toggle('err', !ok); if (!ok && !first) first = id; });
+  if (first) { $(first).scrollIntoView({behavior:'smooth', block:'center'}); return; }
+
+  showConfirm(d, () => submitNow(d));
+}
+function okEdit(v, after){ if (!v) return false; const t = new Date(v), n = Date.now(); return !isNaN(t) && t.getTime() <= n + 120000 && (n - t.getTime()) / 36e5 <= CFG.maxHoursAgo && (!after || t > after); }
+function startKnown(){ if (hoursAgo) return new Date(Date.now() - hoursAgo * 3600000); return $('startAt').value ? new Date($('startAt').value) : null; }
+function showConfirm(d, onYes){
+  const l = LOOK[d.dept] || ['🏥','#0b8f8a'], fmt = t => t.toLocaleString([], {weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+  $('cfWho').textContent = d.name; $('cfDept').textContent = l[0] + ' ' + d.dept; $('cfWhoBox').style.borderColor = l[1];
+  const rows = [];
+  if (d.mode === 'start') rows.push(['Doing', 'Starting on-call'], ['Started', d.startOverride ? fmt(new Date(d.startOverride)) + '  (edited)' : 'Now'], ['Until', fmt(new Date(d.dutyEnd))]);
+  else { const s = d.hoursAgo ? new Date(Date.now() - d.hoursAgo * 3600000) : new Date(d.startAt);
+    rows.push(['Doing', 'Finished on-call'], ['Started', fmt(s) + (d.hoursAgo ? '  (' + d.hoursAgo + ' h ago)' : '')], ['Ended', d.endOverride ? fmt(new Date(d.endOverride)) + '  (edited)' : 'Now']); }
+  rows.push(d.dept === 'Driver' ? ['Trip', d.trip + ': ' + d.person + ' @ ' + d.place] : ['Reason', d.reason]);
+  if (d.mrn) rows.push(['MRN', d.mrn]); if (d.photo) rows.push(['Photo', 'Attached']);
+  const box = $('cfRows'); box.innerHTML = '';
+  rows.forEach(r => { const el = document.createElement('div'); el.className = 'cfrow'; const a = document.createElement('span'), b = document.createElement('span'); a.textContent = r[0]; b.textContent = r[1]; el.appendChild(a); el.appendChild(b); box.appendChild(el); });
+  $('cfNot').style.display = usingMe() ? 'none' : 'block';
+  $('confirm').style.display = 'flex';
+  $('cfYes').onclick = () => { $('confirm').style.display = 'none'; onYes(); };
+  $('cfNo').onclick = () => { $('confirm').style.display = 'none'; };
+  $('cfNot').onclick = () => { $('confirm').style.display = 'none'; $('wNot').onclick(); $('whoPick').scrollIntoView({behavior:'smooth', block:'center'}); };
+}
+function submitNow(d){
+  busy(true);
+  const send = () => { note('Saving…','info');
+    call('submitEntry', d).then(r => { busy(false); if (!r.ok) return note(r.msg,'bad');
+      try { if ($('remember').checked && !usingMe()) { localStorage.setItem('oc_name', d.name); localStorage.setItem('oc_dept', d.dept); } else { localStorage.removeItem('oc_name'); localStorage.removeItem('oc_dept'); } } catch(e){}
+      if (!$('remember').checked) setCompact(false);
+      showDone(r.msg, d); }).catch(e => { busy(false); note(e.message,'bad'); }); };
+  const strict = CFG.locationMode === 'STRICT';
+  if (CFG.tokenOk || (PLATFORM === 'PC' && CFG.desktopAccess !== 'OFF')) return send();   // QR scanned, or a computer: no location needed
+  if (!navigator.geolocation) { if (strict) { busy(false); return note('This browser cannot give your location. Scan the QR code at the desk, or use Chrome.','bad'); } return send(); }
+  note('Getting your location…','info');
+  navigator.geolocation.getCurrentPosition(pos => { d.lat = pos.coords.latitude; d.lng = pos.coords.longitude; d.acc = pos.coords.accuracy; send(); },
+    err => { if (!strict) return send();   // relaxed mode: never get stuck on location
+      busy(false); note({1:'Location is blocked. Allow it for this page, or scan the QR code at the desk.',2:'Location not available. Turn on GPS, or scan the QR code at the desk.',3:'Location timed out. Move near a window, or scan the QR code at the desk.'}[err.code] || 'Location error. Try again.','bad'); },
+    { enableHighAccuracy: strict, timeout: strict ? 20000 : 7000, maximumAge: 120000 });
+}
+function showDone(msg, d){
+  const l = LOOK[d.dept] || ['🏥','#0b8f8a'];
+  $('doneTitle').textContent = MODE_TXT[d.mode][1]; $('doneMsg').textContent = msg;
+  const r = $('recap'); r.style.background = l[1]; r.textContent = l[0] + ' ' + d.dept + ' · ' + d.name;
+  $('formView').style.display = 'none'; $('done').style.display = 'block'; window.scrollTo({top:0, behavior:'smooth'});
+  if (PLATFORM === 'PC') { clearTimeout(pcTimer); pcTimer = setTimeout(again, 10000); }   // ready for the next person
+}
+function resetWho(){   // shared computer: next person starts from the full department list
+  dept = ''; document.querySelectorAll('.dept').forEach(x => x.classList.remove('sel')); $('whoPick').style.display = 'none'; $('whoMe').style.display = 'none';
+  $('name').value = ''; setCompact(false); refreshDept();
+}
+function again(){
+  clearTimeout(pcTimer);
+  ['reason','mrn','dutyEnd','startAt','place','person','pin'].forEach(i => $(i).value = ''); hoursAgo = 0; trip = ''; calc(); buildReasons();
+  document.querySelectorAll('.chip.on,#trips .opt.on').forEach(x => x.classList.remove('on')); $('pRm').onclick();
+  clearNote(); $('done').style.display = 'none'; $('formView').style.display = 'block'; setMode('start'); if (PLATFORM === 'PC') { resetWho(); window.scrollTo({top:0}); }
+}
+
+// ---- add to home screen ----
+let deferred = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('installBtn').style.display = 'inline'; });
+function installTip(){
+  try { if (localStorage.getItem('oc_tip') === '1') return; } catch(e){}
+  if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return;
+  $('installTxt').innerHTML = '📲 <b>Keep this app on your phone:</b> in Chrome tap <b>⋮</b> then <b>Add to Home screen</b>.';
+  $('install').style.display = 'block';
+}
+$('installBtn').onclick = () => { if (deferred) { deferred.prompt(); deferred = null; $('install').style.display = 'none'; } };
+$('installX').onclick = () => { $('install').style.display = 'none'; try { localStorage.setItem('oc_tip','1'); } catch(e){} };
+if ('serviceWorker' in navigator && !IN_GAS && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
