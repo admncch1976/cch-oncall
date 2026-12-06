@@ -94,7 +94,45 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(11,143,
 .linkbtn{display:block;width:100%;background:none;border:0;color:var(--bad);font-weight:800;font-size:14px;padding:12px;cursor:pointer;font-family:inherit}
 .pen{border:2px solid var(--b);background:#fff;color:var(--b);border-radius:10px;padding:5px 10px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;margin-left:6px}
 @media (prefers-color-scheme:dark){.pen{background:#0f1e2d}}
+.clockcard{display:none;background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px;text-align:center;margin-bottom:14px}
+.clockcard svg{width:100%;max-width:250px;height:auto}.cdigital{font-size:30px;font-weight:800;margin-top:6px}.cdate{font-size:14px;font-weight:700;color:var(--mute);margin-top:2px}
+.cface{fill:var(--card);stroke:var(--a);stroke-width:5}.ctick{stroke:var(--mute);stroke-width:1.5}.ctick5{stroke:var(--ink);stroke-width:3}
+.cnum{fill:var(--ink);font-size:15px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.chh{stroke:var(--ink);stroke-width:7;stroke-linecap:round}.cmm{stroke:var(--ink);stroke-width:4.5;stroke-linecap:round}.css{stroke:#d23c3c;stroke-width:2;stroke-linecap:round}
+.top{padding:12px 14px 44px}.top::before{width:150px;height:150px;right:-40px;top:-60px}.top::after{display:none}
+.brand{gap:10px}.logo{width:38px;height:38px;border-radius:11px}.logo svg{width:23px;height:23px}
+.brand h1{font-size:17px}.brand p{font-size:11.5px;margin:1px 0 0}.hl{flex:1;min-width:0}
+.htime{text-align:right;line-height:1.15}.htime b{display:block;font-size:20px;font-weight:800}.htime span{font-size:11.5px;font-weight:600;opacity:.9}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;position:relative;z-index:1}.hrow .pill{padding:4px 10px;font-size:11.5px}
+.fmtseg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--field);flex:none}
+.fmtseg button{border:0;background:none;color:var(--mute);font-family:inherit;font-size:12px;font-weight:800;padding:5px 11px;cursor:pointer}.fmtseg button.on{background:var(--b);color:#fff}
+.top .fmtseg{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.14)}.top .fmtseg button{color:#fff}.top .fmtseg button.on{background:#fff;color:var(--b)}
+.wrap{margin-top:-30px}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.hh h2{margin:0}
+.dt{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:8px}.dt.h12{grid-template-columns:1.5fr .85fr .85fr 1.05fr}#chipsEnd .chip{padding:9px 12px;font-size:14px}.dt select{padding:12px 4px;font-size:14px;min-width:0}
+.welcome{padding:10px 12px;margin-bottom:0;font-size:15px}.welcome b{font-size:17px}.welcome button{white-space:nowrap}
+.lateTop{position:sticky;top:8px;z-index:30;display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:0;border-radius:14px;padding:11px 14px;margin-bottom:12px;background:linear-gradient(135deg,#ffb347,#f2711c);color:#fff;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(242,113,28,.35)}
+.lateTop small{font-size:12px;font-weight:700;white-space:nowrap}
+.latebig{margin:6px 0 14px}.latebig.flash{animation:fl 1.2s ease}@keyframes fl{0%{transform:scale(1.03)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.latebig.flash{animation:none}}
+.pcbanner{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--field);border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:800;margin-bottom:6px}
+.pcbanner a{font-size:12px;font-weight:700;color:var(--b);cursor:pointer;text-decoration:underline}
+.clockcard,.pccard,.qrcard,#colL{display:none}body.pc .clockcard,body.pc .pccard,body.pc .qrcard,body.pc #colL{display:block}
+.clockcard svg{max-width:270px}.cdigital{font-size:34px}
+.pccard .pl{font-size:12.5px;color:var(--mute);font-weight:700}.pccard .pv{font-size:22px;font-weight:800;margin:2px 0 10px}
+.pccard button{width:100%;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:12px;padding:10px;font-weight:800;font-family:inherit;font-size:14px;cursor:pointer}
+.qrcard{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px;text-align:center}.qrcard h3{margin:0 0 4px;font-size:15px}
+.qrcard p{margin:0 0 10px;font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.4}.qrbox{display:inline-block;background:#fff;padding:10px;border-radius:14px;border:2px solid var(--line)}.qrbox img,.qrbox canvas{display:block}
+.qrcard a{display:block;margin-top:8px;font-size:12px;font-weight:800;color:var(--b);word-break:break-all}
+@media (min-width:900px){
+  body.pc .wrap{max-width:1180px;display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+  body.pc #colL{position:sticky;top:14px}body.pc .top{padding-bottom:50px}body.pc .htime,body.pc .hdrfmt{display:none}
+  body.pc #formView{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  body.pc #formView .card{margin-bottom:0}body.pc #formView>.card:first-child,body.pc #cCase,body.pc #cDriver{grid-column:1/-1}
+  body.pc #formView>.go,body.pc #formView>.note{grid-column:1/-1}body.pc #formView>.go{max-width:520px;width:100%;justify-self:center}
+  body.pc .mode{padding:20px 10px}body.pc .dept .nm{font-size:13.5px}
+}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>window.CCH_API_URL = window.CCH_API_URL || '';</script>
 <script src="config.js"></script>
 </head>
@@ -102,20 +140,27 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(11,143,
 <div class="top">
   <div class="brand">
     <div class="logo"><svg viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="26" rx="2.5" fill="#d23c3c"/><rect x="3" y="12" width="26" height="8" rx="2.5" fill="#d23c3c"/></svg></div>
-    <div><h1>Chinchpada Christian Hospital</h1><p>On-call register</p></div>
+    <div class="hl"><h1>CCH On-Call</h1><p>Chinchpada Christian Hospital</p></div>
+    <div class="htime"><b id="time">--:--</b><span id="date"></span></div>
   </div>
-  <div class="meta"><div><div class="clockbig" id="time">--:--</div><div class="datebig" id="date"></div></div><div class="pill" id="loc">Loading…</div></div>
-  <div class="fromline" id="fromLine"></div>
+  <div class="hrow"><div class="pill" id="loc">Loading…</div><span class="fmtseg hdrfmt"></span></div>
 </div>
 
 <div class="wrap">
- <div id="formView">
+ <aside id="colL">
+  <div class="clockcard"><svg viewBox="0 0 200 200" role="img" aria-label="Clock">
+    <circle class="cface" cx="100" cy="100" r="96"/><g id="cTicks"></g>
+    <line class="chh" id="hH" x1="100" y1="100" x2="100" y2="58"/><line class="cmm" id="hM" x1="100" y1="100" x2="100" y2="34"/>
+    <line class="css" id="hS" x1="100" y1="112" x2="100" y2="24"/><circle cx="100" cy="100" r="6" fill="#d23c3c"/></svg>
+    <div class="cdigital" id="cTime"></div><div class="cdate" id="cDate"></div><div style="margin-top:12px"><span class="fmtseg"></span></div></div>
+  <div class="card pccard"><div class="pl">This computer's department</div><div class="pv" id="pcSetLbl">Not set</div><button type="button" id="pcSet">Set department</button>
+    <div class="pl" style="margin-top:8px;font-size:12px">An administrator sets this once. After that, staff only choose their name.</div></div>
+  <div class="qrcard"><h3>📲 Get the app on your phone</h3><p>Scan with your phone camera, open the link, then tap Add to Home screen.</p><div class="qrbox" id="qr"></div><a href="https://cch-on-call.netlify.app/" target="_blank" rel="noopener">cch-on-call.netlify.app</a></div>
+ </aside>
+ <div id="colR">
+ <button type="button" class="lateTop" id="lateTop"><span>📝 Missed an entry this month?</span><small>Tap to read ↓</small></button>
   <div class="install" id="install"><span id="installTxt"></span><br><button id="installBtn" style="display:none">📲 Install now</button> <button id="installX">Hide</button></div>
-
-  <div class="latebig"><div class="lt">📝 Missed an entry this month?</div>
-    <p>If you have <b>not yet recorded all your on-calls this month</b>, please enter them now using the Late Entry form.<br><b>On-call will be calculated only from the entries recorded in this register.</b></p>
-    <a class="lbtn" id="lateBtn" href="#" target="_blank" rel="noopener" style="display:none">📝 Add a missed on-call</a>
-    <span id="lateNoLink" style="display:none;font-weight:700">Ask your supervisor for the Late Entry form link.</span></div>
+ <div id="formView">
 
   <div class="card">
     <h2><span class="dot" style="background:#0b8f8a"></span>What are you doing?</h2>
@@ -126,35 +171,36 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(11,143,
   </div>
 
   <div class="card">
-    <h2><span class="dot" style="background:#8e44ad"></span>Who are you</h2>
-    <div class="welcome" id="welcome" style="display:none"><div>👋 Welcome back<br><b id="wName"></b> <span id="wDept"></span></div><button type="button" id="wNot">Not me</button></div>
+    <h2 id="whoH"><span class="dot" style="background:#8e44ad"></span>Who are you</h2>
+    <div class="welcome" id="welcome" style="display:none"><div>👋 Welcome, <b id="wName"></b> - <span id="wDept"></span></div><button type="button" id="wNot">Not me</button></div>
+    <div class="pcbanner" id="pcBanner"><span>💻 <span id="pcBannerName"></span> computer</span><a id="pcUnlock">Different department?</a></div>
     <label id="deptLbl">Department</label>
     <div id="fDept"><div class="depts" id="depts"></div><span class="hint">Choose your department.</span></div>
     <div class="me" id="whoMe"></div>
     <div id="whoPick" style="display:none">
       <div id="fName"><label for="name">Your name</label><select id="name"></select><span class="hint">Choose your name.</span></div>
       <div id="fPin"><label for="pin">Your PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN from your supervisor"><span class="hint">Enter your PIN (4 to 8 digits).</span></div>
-      <label class="rem"><input type="checkbox" id="remember"> Remember me on this device</label>
+      <label class="rem" id="remLbl"><input type="checkbox" id="remember"> Remember me on this device</label>
     </div>
   </div>
 
   <div class="card" id="cStart">
-    <h2><span class="dot" style="background:#1b5fc4"></span>On call until when?</h2>
+    <div class="hh"><h2><span class="dot" style="background:#1b5fc4"></span>On call until when?</h2><span class="fmtseg"></span></div>
     <div class="nowline">▶ Your on-call starts <b id="nowSW">NOW</b>: <span id="nowS"></span> <button type="button" class="pen" id="penS">✏ Edit</button></div>
-    <div id="editSBox" style="display:none;margin-bottom:12px"><div id="fStartEdit"><label for="startEdit">Actual start time</label><input id="startEdit" type="datetime-local"><span class="hint">Pick a time in the last 48 hours (not in the future).</span></div>
+    <div id="editSBox" style="display:none;margin-bottom:12px"><div id="fStartEdit"><label>Actual start time</label><div id="startEdit" role="group"></div><span class="hint">Pick a time in the last 48 hours (not in the future).</span></div>
       <div class="sub" style="margin:6px 0 0">Change this only if you are entering late.</div></div>
-    <div class="chips" id="chipsEnd"><button type="button" class="chip" data-h="2">2 h</button><button type="button" class="chip" data-h="4">4 h</button><button type="button" class="chip" data-h="8">8 h</button><button type="button" class="chip" data-h="12">12 h</button></div>
-    <div id="fEnd"><label for="dutyEnd">Date and time</label><input id="dutyEnd" type="datetime-local"><span class="hint">Choose a time in the future.</span></div>
+    <div class="chips" id="chipsEnd"><button type="button" class="chip" data-h="2">2 hr</button><button type="button" class="chip" data-h="4">4 hr</button><button type="button" class="chip" data-h="8">8 hr</button><button type="button" class="chip" data-h="12">12 hr</button><button type="button" class="chip" data-h="24">24 hr</button></div>
+    <div id="fEnd"><label>Date and time</label><div id="dutyEnd" role="group"></div><span class="hint">Choose a time in the future.</span></div>
   </div>
 
   <div class="card" id="cFinish" style="display:none">
-    <h2><span class="dot" style="background:#e67e22"></span>When did you start?</h2>
+    <div class="hh"><h2><span class="dot" style="background:#e67e22"></span>When did you start?</h2><span class="fmtseg"></span></div>
     <div class="nowline">⏹ Your on-call ends <b id="nowFW">NOW</b>: <span id="nowF"></span> <button type="button" class="pen" id="penE">✏ Edit</button></div>
-    <div id="editEBox" style="display:none;margin-bottom:12px"><div id="fEndEdit"><label for="endEdit">Actual end time</label><input id="endEdit" type="datetime-local"><span class="hint">End time must be after you started and not in the future.</span></div>
+    <div id="editEBox" style="display:none;margin-bottom:12px"><div id="fEndEdit"><label>Actual end time</label><div id="endEdit" role="group"></div><span class="hint">End time must be after you started and not in the future.</span></div>
       <div class="sub" style="margin:6px 0 0">Change this only if you are entering late.</div></div>
     <div class="sub">Tap how long ago, or pick the exact time (up to 48 hours back).</div>
     <div class="chips" id="chipsAgo"><button type="button" class="chip" data-h="1">1 h ago</button><button type="button" class="chip" data-h="2">2 h ago</button><button type="button" class="chip" data-h="3">3 h ago</button><button type="button" class="chip" data-h="4">4 h ago</button><button type="button" class="chip" data-h="6">6 h ago</button><button type="button" class="chip" data-h="8">8 h ago</button><button type="button" class="chip" data-h="12">12 h ago</button><button type="button" class="chip" data-h="24">24 h ago</button></div>
-    <div id="fStartAt"><label for="startAt">Or exact start time</label><input id="startAt" type="datetime-local"><span class="hint">Tell us when you started (within the last 48 hours).</span></div>
+    <div id="fStartAt"><label>Or exact start time</label><div id="startAt" role="group"></div><span class="hint">Tell us when you started (within the last 48 hours).</span></div>
     <div class="calc" id="calc"></div>
   </div>
 
@@ -181,13 +227,18 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(11,143,
 
   <button class="go" id="btn" onclick="go()"><span class="spin"></span><span id="btnTxt">Record on-call</span></button>
   <div class="note" id="msg"></div>
-  <p style="text-align:center;margin-top:18px"><a class="adm" id="admLink" href="report.html" target="_top">🔒 Admin reports</a></p>
  </div>
 
  <div class="card" id="done">
   <svg class="big" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M32 52l13 13 24-28"/></svg>
   <h2 id="doneTitle">Recorded</h2><p id="doneMsg"></p><div class="recap" id="recap"></div>
   <button class="go again" onclick="again()"><span>Done</span></button>
+ </div>
+ <div class="latebig" id="lateCard"><div class="lt">📝 Missed an entry this month?</div>
+    <p>If you have <b>not yet recorded all your on-calls this month</b>, please enter them now using the Late Entry form.<br><b>On-call will be calculated only from the entries recorded in this register.</b></p>
+    <a class="lbtn" id="lateBtn" href="#" target="_blank" rel="noopener" style="display:none">📝 Add a missed on-call</a>
+    <span id="lateNoLink" style="display:none;font-weight:700">Ask your supervisor for the Late Entry form link.</span></div>
+ <p style="text-align:center;margin:18px 0 0"><a class="adm" id="admLink" href="report.html" target="_top">🔒 Admin reports</a></p>
  </div>
 </div>
 
@@ -200,18 +251,27 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(11,143,
   <button class="linkbtn" id="cfNot" type="button">Not me? Choose a different name</button>
 </div></div>
 
+<div class="modal" id="setup" style="align-items:center"><div class="mbox">
+  <div class="mq">COMPUTER SETUP (administrator)</div>
+  <label for="pcDeptSel">This computer is used by</label><select id="pcDeptSel"></select>
+  <label for="pcPin">Admin PIN</label><input id="pcPin" type="password" autocomplete="off" placeholder="Admin PIN">
+  <div class="calc" id="pcMsg" style="color:var(--bad)"></div>
+  <button class="go" id="pcSave" style="margin-top:12px">Save</button><button class="go again" id="pcCancel" style="margin-top:10px">Cancel</button>
+</div></div>
+
 <script>
 const $ = id => document.getElementById(id), p2 = n => String(n).padStart(2,'0');
 const API_URL = window.CCH_API_URL || '';
 const IN_GAS = !!(window.google && google.script && google.script.run) && !API_URL;
-let editS = false, editE = false, pcTimer = null;
+let editS = false, editE = false, pcTimer = null, pcDept = '', deptLocked = false;
 let CFG = null, TOKEN = '', PCKEY = '', reasonSel = new Set(), dept = '', mode = 'start', photoData = '', hoursAgo = 0, trip = '';
 const LOOK = {'OT Nurse':['⚕️','#0b8f8a'],'Lab':['🧪','#8e44ad'],'X-Ray':['🦴','#2b7de0'],'Driver':['🚑','#f39c12'],'Maintenance':['🔧','#c0562b'],'Duty JMO':['👨‍⚕️','#e84a7f']};
 const MODE_TXT = {start:['Start on-call','On-call started'], finish:['Save my on-call','On-call recorded']};
 
 function detectPlatform(){ const ua = navigator.userAgent || ''; const mob = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); return mob ? 'Phone' : 'PC'; }
 const PLATFORM = detectPlatform();
-$('fromLine').innerHTML = (PLATFORM === 'PC' ? '💻 Logging in from: <b>Computer</b>' : '📱 Logging in from: <b>Phone</b>') + ' · your entry is recorded at the time you press the button';
+if (PLATFORM === 'PC') document.body.classList.add('pc');
+const APP_URL = 'https://cch-on-call.netlify.app/';
 function call(fn, ...args){
   return new Promise((res, rej) => {
     if (IN_GAS) return google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(new Error(e.message || String(e))))[fn](...args);
@@ -231,11 +291,51 @@ function note(t,c){ const m=$('msg'); m.textContent=t; m.className='note '+c; m.
 function clearNote(){ $('msg').style.display='none'; }
 function device(){ try { let d = localStorage.getItem('oc_dev'); if (!d) { d = Math.random().toString(36).slice(2,10); localStorage.setItem('oc_dev', d); } return d; } catch(e){ return ''; } }
 
-function tick(){ const d=new Date(), t=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit',hour12:true}), dd=d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
-  $('time').textContent = t; $('date').textContent = d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let H12 = true; try { H12 = localStorage.getItem('oc_fmt') !== '24'; } catch(e){}
+const DTS = [], fmtT = d => d.toLocaleTimeString([], {hour: H12 ? 'numeric' : '2-digit', minute:'2-digit', hourCycle: H12 ? 'h12' : 'h23'});
+function renderFmt(){ document.querySelectorAll('.fmtseg').forEach(sg => { sg.innerHTML = ''; [[true,'12 hr'],[false,'24 hr']].forEach(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o[1]; b.className = o[0] === H12 ? 'on' : ''; b.setAttribute('aria-pressed', o[0] === H12); b.onclick = () => setFmt(o[0]); sg.appendChild(b); }); }); }
+function setFmt(v){ const keep = DTS.map(e => e.value); H12 = v; try { localStorage.setItem('oc_fmt', v ? '12' : '24'); } catch(e){} renderFmt(); DTS.forEach((e, i) => e._build(keep[i])); tick(); calc(); }
+function tick(){ const d = new Date(), t = fmtT(d), dd = d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  $('time').textContent = t; $('date').textContent = dd;
   $('nowS').textContent = editS ? 'edit the time below' : t + ', ' + dd; $('nowF').textContent = editE ? 'edit the time below' : t + ', ' + dd;
-  $('nowSW').textContent = editS ? 'AT' : 'NOW'; $('nowFW').textContent = editE ? 'AT' : 'NOW'; }
-tick(); setInterval(tick,20000);
+  $('nowSW').textContent = editS ? 'AT' : 'NOW'; $('nowFW').textContent = editE ? 'AT' : 'NOW';
+  $('cTime').textContent = t; $('cDate').textContent = d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}); drawClock(d); }
+// day / hour / minute pickers that follow the 12 hr or 24 hr choice (the phone's own date-time box cannot)
+function mkDT(id){
+  const el = $(id), dS = document.createElement('select'), hS = document.createElement('select'), mS = document.createElement('select'), aS = document.createElement('select');
+  [[dS,'Day'],[hS,'Hour'],[mS,'Minute'],[aS,'AM or PM']].forEach(x => { x[0].setAttribute('aria-label', x[1]); el.appendChild(x[0]); x[0].onchange = () => el.dispatchEvent(new Event('input')); });
+  const fill = (sl, arr, ph) => { sl.innerHTML = ''; sl.add(new Option(ph, '')); arr.forEach(a => sl.add(new Option(a[1], a[0]))); };
+  const get = () => { if (!dS.value || hS.value === '' || mS.value === '' || (H12 && !aS.value)) return ''; let h = +hS.value; if (H12) h = (h % 12) + (aS.value === 'PM' ? 12 : 0); return dS.value + 'T' + p2(h) + ':' + p2(+mS.value); };
+  const set = v => { if (!v) { dS.value = ''; hS.value = ''; mS.value = ''; aS.value = ''; return; }
+    const a = v.split('T'), t = a[1].split(':').map(Number); if (![...dS.options].some(o => o.value === a[0])) dS.add(new Option(a[0], a[0]));
+    dS.value = a[0]; mS.value = t[1]; aS.value = t[0] < 12 ? 'AM' : 'PM'; hS.value = H12 ? (t[0] % 12 || 12) : t[0]; };
+  Object.defineProperty(el, 'value', { get: get, set: set, configurable: true });
+  el._build = keep => { const cur = keep !== undefined ? keep : get(), base = new Date(), days = []; base.setHours(0,0,0,0); el.className = 'dt' + (H12 ? ' h12' : '');
+    for (let i = -2; i <= 3; i++) { const d = new Date(base); d.setDate(d.getDate() + i); days.push([localStr(d).slice(0,10), (['Yesterday, ','Today, ','Tomorrow, '][i+1] || '') + d.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})]); }
+    fill(dS, days, 'Day'); fill(hS, Array.from({length: H12 ? 12 : 24}, (_, k) => { const v = H12 ? k + 1 : k; return [v, H12 ? String(v) : p2(v)]; }), 'Hr');
+    fill(mS, Array.from({length: 60}, (_, k) => [k, p2(k)]), 'Min'); fill(aS, [['AM','AM'],['PM','PM']], '--'); aS.style.display = H12 ? '' : 'none'; set(cur); };
+  DTS.push(el); el._build();
+}
+(function buildClock(){
+  const g = $('cTicks'), NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, big = i % 5 === 0, l = document.createElementNS(NS, 'line');
+    l.setAttribute('class', big ? 'ctick5' : 'ctick'); l.setAttribute('x1', 100 + Math.sin(a) * (big ? 80 : 86)); l.setAttribute('y1', 100 - Math.cos(a) * (big ? 80 : 86));
+    l.setAttribute('x2', 100 + Math.sin(a) * 91); l.setAttribute('y2', 100 - Math.cos(a) * 91); g.appendChild(l); }
+  for (let n = 1; n <= 12; n++) { const a = n * Math.PI / 6, t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'cnum');
+    t.setAttribute('x', 100 + Math.sin(a) * 64); t.setAttribute('y', 100 - Math.cos(a) * 64); t.textContent = n; g.appendChild(t); }
+})();
+function drawClock(d){
+  const s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+  $('hH').setAttribute('transform', 'rotate(' + (h * 30) + ' 100 100)'); $('hM').setAttribute('transform', 'rotate(' + (m * 6) + ' 100 100)'); $('hS').setAttribute('transform', 'rotate(' + (s * 6) + ' 100 100)');
+}
+["dutyEnd","startAt","startEdit","endEdit"].forEach(mkDT); renderFmt(); drawQr();
+$('lateTop').onclick = () => { const c = $('lateCard'); c.scrollIntoView({behavior:'smooth', block:'center'}); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); };
+function drawQr(){
+  if (PLATFORM !== 'PC') return; const box = $('qr'); box.innerHTML = '';
+  try { new QRCode(box, { text: APP_URL, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.M }); }
+  catch(e){ const i = new Image(); i.width = 150; i.height = 150; i.alt = 'QR code for the app'; i.src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(APP_URL); box.appendChild(i); }
+}
+tick(); setInterval(tick,1000);
 
 // ---- start-up ----
 (async function(){
@@ -252,6 +352,7 @@ tick(); setInterval(tick,20000);
   if (sd) pick(sd);
   if (CFG.preDept) pick(CFG.preDept);
   tryWelcome(sn, sd);
+  initPc(params);
   setMode('start'); installTip();
 })();
 
@@ -277,11 +378,18 @@ function tryWelcome(sn, sd){   // "Welcome back": skip department and name when 
   if (!sn || !sd || dept !== sd || usingMe() || (CFG.roster[sd] || []).indexOf(sn) < 0) return;
   $('name').value = sn; $('remember').checked = true; setCompact(true, sn, sd);
 }
-function setCompact(on, n, d){
-  $('welcome').style.display = on ? 'flex' : 'none'; $('deptLbl').style.display = on ? 'none' : ''; $('fDept').style.display = on ? 'none' : ''; $('fName').style.display = on ? 'none' : '';
+function setCompact(on, n, d){   // remembered person: one line "Welcome, Name - Department"
+  $('welcome').style.display = on ? 'flex' : 'none'; $('whoH').style.display = on ? 'none' : '';
+  const hideD = on || deptLocked; $('deptLbl').style.display = hideD ? 'none' : ''; $('fDept').style.display = hideD ? 'none' : '';
+  $('fName').style.display = on ? 'none' : ''; $('remLbl').style.display = (on || PLATFORM === 'PC') ? 'none' : '';
   if (on) { $('wName').textContent = n; $('wDept').textContent = d; }
 }
-$('wNot').onclick = () => { setCompact(false); $('name').value = ''; try { localStorage.removeItem('oc_name'); } catch(e){} };
+$('wNot').onclick = () => {   // not me: forget this person and start again from the department
+  try { localStorage.removeItem('oc_name'); localStorage.removeItem('oc_dept'); } catch(e){}
+  $('name').value = ''; dept = ''; document.querySelectorAll('.dept').forEach(x => x.classList.remove('sel'));
+  setCompact(false); refreshWho(); refreshDept(); if (PLATFORM !== 'PC') $('remember').checked = true;
+  if (PLATFORM === 'PC' && pcDept) { pick(pcDept); lockDept(true); }
+};
 function refreshWho(){
   const me = $('whoMe'), pk = $('whoPick'), sel = $('name'); me.style.display = 'none'; pk.style.display = 'none'; clearNote();
   if (!dept) return;
@@ -351,7 +459,7 @@ $('startAt').oninput = () => { hoursAgo = 0; document.querySelectorAll('#chipsAg
 function calc(){
   let s = null;
   if (hoursAgo) s = new Date(Date.now() - hoursAgo * 3600000); else if ($('startAt').value) s = new Date($('startAt').value);
-  $('calc').textContent = s && !isNaN(s) ? 'You started about ' + s.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + (s.toDateString() !== new Date().toDateString() ? ' on ' + s.toLocaleDateString([], {day:'numeric', month:'short'}) : '') : '';
+  $('calc').textContent = s && !isNaN(s) ? 'You started about ' + fmtT(s) + (s.toDateString() !== new Date().toDateString() ? ' on ' + s.toLocaleDateString([], {day:'numeric', month:'short'}) : '') : '';
 }
 
 // ---- photo ----
@@ -375,7 +483,7 @@ function compress(file, cb){
 // ---- presence badge ----
 function presenceBadge(){
   const pill = $('loc'), set = (t,c) => { pill.textContent = t; pill.className = 'pill ' + (c||''); };
-  if (PLATFORM === 'PC' && CFG.desktopAccess !== 'OFF') { if (CFG.desktopAccess === 'KEY' && !CFG.pcOk) return set('Computer not registered','badp'); pill.style.display = 'none'; return; }
+  if (PLATFORM === 'PC' && CFG.desktopAccess !== 'OFF') { if (CFG.desktopAccess === 'KEY' && !CFG.pcOk) return set('Computer not registered','badp'); return set('💻 Computer',''); }
   if (TOKEN) return CFG.tokenOk ? set('✓ Scanned at hospital','good') : set('QR expired: scan again','badp');
   if (!navigator.geolocation) return set('Location unavailable','badp');
   if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(s => {
@@ -415,7 +523,7 @@ function go(){
 function okEdit(v, after){ if (!v) return false; const t = new Date(v), n = Date.now(); return !isNaN(t) && t.getTime() <= n + 120000 && (n - t.getTime()) / 36e5 <= CFG.maxHoursAgo && (!after || t > after); }
 function startKnown(){ if (hoursAgo) return new Date(Date.now() - hoursAgo * 3600000); return $('startAt').value ? new Date($('startAt').value) : null; }
 function showConfirm(d, onYes){
-  const l = LOOK[d.dept] || ['🏥','#0b8f8a'], fmt = t => t.toLocaleString([], {weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+  const l = LOOK[d.dept] || ['🏥','#0b8f8a'], fmt = t => t.toLocaleDateString([], {weekday:'short', day:'numeric', month:'short'}) + ', ' + fmtT(t);
   $('cfWho').textContent = d.name; $('cfDept').textContent = l[0] + ' ' + d.dept; $('cfWhoBox').style.borderColor = l[1];
   const rows = [];
   if (d.mode === 'start') rows.push(['Doing', 'Starting on-call'], ['Started', d.startOverride ? fmt(new Date(d.startOverride)) + '  (edited)' : 'Now'], ['Until', fmt(new Date(d.dutyEnd))]);
@@ -429,7 +537,7 @@ function showConfirm(d, onYes){
   $('confirm').style.display = 'flex';
   $('cfYes').onclick = () => { $('confirm').style.display = 'none'; onYes(); };
   $('cfNo').onclick = () => { $('confirm').style.display = 'none'; };
-  $('cfNot').onclick = () => { $('confirm').style.display = 'none'; $('wNot').onclick(); $('whoPick').scrollIntoView({behavior:'smooth', block:'center'}); };
+  $('cfNot').onclick = () => { $('confirm').style.display = 'none'; $('wNot').onclick(); $('fDept').scrollIntoView({behavior:'smooth', block:'center'}); };
 }
 function submitNow(d){
   busy(true);
@@ -454,21 +562,50 @@ function showDone(msg, d){
   $('formView').style.display = 'none'; $('done').style.display = 'block'; window.scrollTo({top:0, behavior:'smooth'});
   if (PLATFORM === 'PC') { clearTimeout(pcTimer); pcTimer = setTimeout(again, 10000); }   // ready for the next person
 }
+function updPcCard(){ $('pcSetLbl').textContent = pcDept || 'Not set'; $('pcSet').textContent = pcDept ? 'Change department' : 'Set department'; }
+function lockDept(on){
+  deptLocked = on; $('pcBanner').style.display = on ? 'flex' : 'none'; $('pcBannerName').textContent = pcDept;
+  $('deptLbl').style.display = on ? 'none' : ''; $('fDept').style.display = on ? 'none' : '';
+}
+function initPc(params){
+  if (PLATFORM !== 'PC') return;
+  try {
+    if (params.pcdept && CFG.depts.indexOf(params.pcdept) > -1) localStorage.setItem('oc_pcdept', params.pcdept);   // bookmark link: index.html?pcdept=Lab
+    const v = localStorage.getItem('oc_pcdept') || ''; pcDept = CFG.depts.indexOf(v) > -1 ? v : '';
+  } catch(e){}
+  updPcCard();
+  if (pcDept && !CFG.preDept) { pick(pcDept); lockDept(true); }
+}
+$('pcUnlock').onclick = () => lockDept(false);
+$('pcSet').onclick = () => { const sel = $('pcDeptSel'); sel.innerHTML = '<option value="">Any department (shared)</option>'; CFG.depts.forEach(x => { const o = document.createElement('option'); o.value = o.textContent = x; sel.appendChild(o); });
+  sel.value = pcDept; $('pcPin').value = ''; $('pcMsg').textContent = ''; $('setup').style.display = 'flex'; };
+$('pcCancel').onclick = () => { $('setup').style.display = 'none'; };
+$('pcSave').onclick = () => {
+  const v = $('pcDeptSel').value, pin = $('pcPin').value.trim(); if (!pin) { $('pcMsg').textContent = 'Enter the admin PIN.'; return; }
+  $('pcMsg').textContent = 'Checking…';
+  call('adminLogin', pin).then(r => {
+    if (!r || !r.ok) throw new Error((r && r.msg) || 'Not allowed.');
+    try { if (v) localStorage.setItem('oc_pcdept', v); else localStorage.removeItem('oc_pcdept'); } catch(e){}
+    pcDept = v; updPcCard(); $('setup').style.display = 'none'; resetWho();
+  }).catch(e => { $('pcMsg').textContent = e.message; });
+};
 function resetWho(){   // shared computer: next person starts from the full department list
   dept = ''; document.querySelectorAll('.dept').forEach(x => x.classList.remove('sel')); $('whoPick').style.display = 'none'; $('whoMe').style.display = 'none';
-  $('name').value = ''; setCompact(false); refreshDept();
+  $('name').value = ''; lockDept(false); setCompact(false); refreshDept();
+  if (PLATFORM === 'PC' && pcDept) { pick(pcDept); lockDept(true); }
 }
 function again(){
   clearTimeout(pcTimer);
   ['reason','mrn','dutyEnd','startAt','place','person','pin'].forEach(i => $(i).value = ''); hoursAgo = 0; trip = ''; calc(); buildReasons();
   document.querySelectorAll('.chip.on,#trips .opt.on').forEach(x => x.classList.remove('on')); $('pRm').onclick();
-  clearNote(); $('done').style.display = 'none'; $('formView').style.display = 'block'; setMode('start'); if (PLATFORM === 'PC') { resetWho(); window.scrollTo({top:0}); }
+  clearNote(); $('done').style.display = 'none'; $('formView').style.display = ''; setMode('start'); if (PLATFORM === 'PC') { resetWho(); window.scrollTo({top:0}); }
 }
 
 // ---- add to home screen ----
 let deferred = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('installBtn').style.display = 'inline'; });
 function installTip(){
+  if (PLATFORM === 'PC') return;
   try { if (localStorage.getItem('oc_tip') === '1') return; } catch(e){}
   if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return;
   $('installTxt').innerHTML = '📲 <b>Keep this app on your phone:</b> in Chrome tap <b>⋮</b> then <b>Add to Home screen</b>.';
